@@ -1,31 +1,70 @@
-# Pokédex - Projeto Evolutivo
+# 🔴 Pokédex Evolutiva - Geração 1
 
-Este projeto é uma Pokédex interativa que passou por uma grande evolução. O projeto foi transformado de uma página estática simples para uma aplicação web dinâmica e rica em recursos, consumindo dados em tempo real.
+![Banner do Projeto](./src/imagens/banner.png)
 
-## 🕰️ Como era antes (Versão Inicial Estática)
+> **Uma jornada de refatoração: do estático ao dinâmico, transformando uma página simples em uma aplicação robusta de consulta Pokémon.**
 
-Na sua versão original, o projeto funcionava de forma totalmente estática e manual:
-- **Apenas 10 Pokémon:** A listagem lateral mostrava apenas 10 opções de Pokémon.
-- **Dados Fixos (Hardcoded):** Todas as informações (nomes, tipos, HP, ataque, defesa e descrições) estavam escritas diretamente e fixas dentro do arquivo HTML.
-- **Arquivos Locais (src/):** As imagens de fundo, ícones e, principalmente, os GIFs animados e imagens de cada Pokémon eram arquivos físicos salvos dentro da pasta `src/` do projeto. Isso impedia o crescimento da aplicação, pois adicionar novos Pokémon exigiria baixar e configurar os arquivos um por um manualmente.
-- **Lógica Simples:** O JavaScript apenas alternava a classe "ativo" para exibir ou esconder os elementos que já existiam na tela.
+---
 
-## 🚀 Como está agora (Versão Dinâmica com API)
+## 📖 Sobre o Projeto
 
-O código foi completamente refatorado com JavaScript moderno para se tornar uma aplicação dinâmica, escalável e conectada à internet:
-- **Geração 1 Completa:** A Pokédex agora renderiza automaticamente todos os 151 Pokémon originais de Kanto.
-- **Integração com a PokéAPI:** Os dados não estão mais no HTML. O JavaScript faz requisições em tempo real para a [PokéAPI](https://pokeapi.co/) para buscar atributos, tipos e estatísticas.
-- **Mídia via Nuvem:** As imagens oficiais e sprites não ficam mais ocupando espaço na pasta local. Elas são puxadas dinamicamente via URL da API.
-- **Novas Funcionalidades Premium:**
-  - O HTML é montado de forma dinâmica (`renderList`).
-  - As descrições dos Pokémon são buscadas na API e traduzidas/filtradas para o Português.
-  - Foi adicionado um **Modal Interativo** para exibir variações e formas especiais.
-  - Indicadores visuais e acesso fácil para formas **Shiny**, **Mega Evoluções** e **Gigantamax** de cada Pokémon.
+Este projeto nasceu como uma listagem estática de 10 Pokémon e evoluiu para uma **Pokédex Completa da 1ª Geração (Kanto)**. Utilizando JavaScript moderno e a **PokéAPI**, a aplicação agora consome dados em tempo real, oferece uma interface interativa e recursos avançados de visualização.
+
+### 🌟 O que mudou? (A Evolução)
+
+| Recurso | Versão Anterior (Estática) | Versão Atual (Dinâmica) |
+| :--- | :--- | :--- |
+| **Quantidade** | Apenas 10 Pokémon fixos | Todos os 151 Pokémon originais |
+| **Fonte de Dados** | Hardcoded no HTML | PokéAPI (Tempo Real) |
+| **Imagens** | Arquivos locais pesados | Sprites e Artworks via Nuvem (CDN) |
+| **Variações** | Apenas forma padrão | Shiny, Mega e Gigantamax |
+| **Atributos** | Texto estático | Barras de status dinâmicas |
+| **Lógica** | Troca de classes simples | Manipulação de DOM Assíncrona |
+
+---
+
+## 🚀 Funcionalidades Principais
+
+- **🌓 Tema Dark/Light:** Alterne entre os modos dia e noite com um clique.
+- **🎨 Visual Moderno:** Cards responsivos com cores temáticas baseadas no tipo do Pokémon.
+- **🖼️ Galeria Dinâmica:** Renderização automática de todos os 151 Pokémon com GIFs animados.
+- **🔍 Modal de Detalhes:**
+  - **Alternância Shiny:** Veja a versão rara de cada Pokémon.
+  - **Seletor de Formas:** Suporte para Mega Evoluções e formas Gigantamax.
+  - **Stats de Batalha:** Visualização clara de HP, Ataque, Defesa e mais.
+  - **Skills:** Exibição das principais habilidades com seus respectivos tipos elementares.
+- **🏆 Badges de Formas:** Indicadores visuais nos cards para Pokémon que possuem formas especiais.
+
+---
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **HTML5:** Estrutura base da aplicação.
-- **CSS3:** Estilização, variáveis de cores baseadas nos tipos de Pokémon, responsividade e animações.
-- **JavaScript (Vanilla):** Lógica principal, manipulação avançada do DOM, e consumo assíncrono de API (`fetch`, `async/await`, `Promises`).
-- **PokéAPI:** API REST pública e gratuita que fornece todos os dados do universo Pokémon.
+![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black)
+![PokéAPI](https://img.shields.io/badge/PokéAPI-EF5350?style=for-the-badge&logo=pokemon&logoColor=white)
 
+---
+
+## ⚙️ Como Executar
+
+1. Clone este repositório:
+   ```bash
+   git clone https://github.com/KaikValente/pokemom-projeto-devembodro.git
+   ```
+2. Abra o arquivo `index.html` em seu navegador ou utilize a extensão **Live Server** no VS Code.
+
+---
+
+## 👨‍💻 Créditos
+
+Desenvolvido com foco em aprendizado de manipulação de API e JavaScript assíncrono.
+
+- **Dados:** [PokéAPI](https://pokeapi.co/)
+- **Inspiração:** Design moderno de interfaces Pokémon.
+
+---
+
+<p align="center">
+  Feito com ❤️ por Kaik Valente
+</p>
