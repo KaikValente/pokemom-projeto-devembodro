@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokedex-listagem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/src/css/reset.css">
+    <link rel="stylesheet" href="/src/css/estilos.css">
+    <link rel="stylesheet" href="/src/css/scrollbar.css">
+
+</head>
+
+<body>
+    <header>
+        <a>
+            <img src="/src/imagens/pokeball.png" alt="pokebola" class="logo">
+        </a>
+        <button id="botao-alterar-tema">
+            <img class="imagem-botao" src="src/imagens/sun.png" alt="imagem-botao-sol">
+        </button>
+    </header>
+    <main>
+        <ul class="listagem-pokemon" id="lista-pokemon">
+            <!-- Os Pokémon serão injetados aqui via JavaScript -->
+        </ul>
+
+        <!-- Modal de Detalhes -->
+        <div id="modal-pokemon" class="modal escondido">
+            <div class="modal-conteudo cartao-pokemon">
+                <span id="fechar-modal" class="fechar">&times;</span>
+                <div class="modal-cabecalho">
+                    <h2 id="modal-nome"></h2>
+                </div>
+                
+                <div class="modal-imagem-container">
+                    <img id="modal-imagem" src="" alt="" class="imagem-modal">
+                </div>
+                
+                <div class="modal-controles">
+                    <h3>Versão Shiny</h3>
+                    <div class="modal-botoes-shiny">
+                        <button id="btn-normal" class="btn-alternancia ativo">Normal</button>
+                        <button id="btn-shiny" class="btn-alternancia">Shiny</button>
+                    </div>
+
+                    <div id="container-formas" class="escondido">
+                        <h3>Outras Formas</h3>
+                        <div id="modal-formas" class="modal-botoes-formas">
+                            <!-- Botões de formas injetados via JS -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="modal-atributos" class="modal-secao">
+                    <h3>Atributos Base</h3>
+                    <div id="container-atributos">
+                        <!-- Barras de progresso injetadas via JS -->
+                    </div>
+                </div>
+
+                <div id="modal-habilidades" class="modal-secao">
+                    <h3>Habilidades</h3>
+                    <div id="container-habilidades">
+                        <!-- Tags de habilidades injetadas via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="/src/js/pokemonData.js"></script>
+    <script src="/src/js/descricoes_pt.js"></script>
+    <script src="/src/js/index.js"></script>
+</body>
+
+</html>

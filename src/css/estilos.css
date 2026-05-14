@@ -1,0 +1,432 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    max-width: 1280px;
+    margin: 0 auto;
+    background-color: #5e5b5bad;
+    color: #333333;
+}
+
+body.modo-escuro {
+    background-color: #212121;
+    color: #f5f5f5f5;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px;
+}
+
+header .logo,
+.imagem-botao {
+    width: 30px;
+}
+
+header #botao-alterar-tema {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+header .logo:hover,
+header .imagem-botao:hover,
+main .cartao-pokemon:hover {
+    transform: scale(1.05);
+    transition: 0.2s ease-in-out;
+}
+
+main {
+    padding: 25px;
+}
+
+main .listagem-pokemon {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+main .cartao-pokemon {
+    background-color: #d8e3ec;
+    width: 200px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    border-radius: 20px;
+    transition: 0.2s ease-in-out;
+}
+
+main .cartao-pokemon:hover {
+    background-color: #96d9e6;
+}
+
+.modo-escuro .cartao-pokemon {
+    background-color: #a8a8a8a8;
+}
+
+main .cartao-pokemon .informacoes {
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #333333;
+    border-radius: 10px;
+}
+
+main .cartao-pokemon .informacoes span {
+    padding: 5px;
+    text-transform: uppercase;
+    font-size: 17px;
+}
+
+main .cartao-pokemon .gif {
+    width: 70px;
+    height: 70px;
+}
+
+main .cartao-pokemon .tipos {
+    display: flex;
+    gap: 15px;
+}
+
+main .cartao-pokemon .tipo {
+    padding: 8px;
+    border-radius: 10px;
+}
+
+.grama { background-color: #7ac74c !important; }
+.veneno { background-color: #df67ddfb !important; }
+.fogo { background-color: #ee8130 !important; }
+.agua { background-color: #6390f0 !important; }
+.inseto { background-color: #a6b91a !important; }
+.voador { background: linear-gradient(180deg, #3dc7ef 50%, #bdb9b8 50%) !important; }
+.normal { background-color: #A8A77A !important; }
+.eletrico { background-color: #F7D02C !important; }
+.gelo { background-color: #96D9D6 !important; }
+.lutador { background-color: #C22E28 !important; }
+.terra { background-color: #E2BF65 !important; }
+.psiquico { background-color: #F95587 !important; }
+.pedra { background-color: #B6A136 !important; }
+.fantasma { background-color: #735797 !important; }
+.dragao { background-color: #6F35FC !important; }
+.fada { background-color: #D685AD !important; }
+.metal { background-color: #B7B7CE !important; }
+
+main .descricao {
+    max-height: 80px;
+    overflow-y: scroll;
+    font-size: 14px;
+    padding: 10px;
+}
+
+/* Estilos do Modal */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.escondido {
+    display: none !important;
+}
+
+.modal-conteudo {
+    position: relative;
+    width: 380px;
+    min-height: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    cursor: default;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: expandirModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes expandirModal {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-conteudo:hover {
+    transform: none; /* remove o efeito de hover do cartão */
+    background-color: #d8e3ec;
+}
+
+.modo-escuro .modal-conteudo:hover {
+    background-color: #a8a8a8a8;
+}
+
+.fechar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+}
+
+.modo-escuro .fechar {
+    color: #f5f5f5f5;
+}
+
+.fechar:hover {
+    color: #ff0000;
+}
+
+.modal-cabecalho {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.modo-escuro .modal-cabecalho {
+    border-bottom: 1px solid #f5f5f5f5;
+}
+
+.modal-cabecalho h2 {
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.modal-imagem-container {
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.imagem-modal {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.modal-controles {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-controles h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.modal-botoes-shiny, .modal-botoes-formas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn-alternancia {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 15px;
+    background-color: #fff;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    transition: 0.2s;
+    border: 1px solid #ccc;
+}
+
+.btn-alternancia:hover {
+    background-color: #eee;
+}
+
+.btn-alternancia.ativo {
+    background-color: #333;
+    color: white;
+    border: 1px solid #333;
+}
+
+.modo-escuro .btn-alternancia {
+    background-color: #555;
+    color: #eee;
+    border: 1px solid #666;
+}
+
+.modo-escuro .btn-alternancia:hover {
+    background-color: #666;
+}
+
+.modo-escuro .btn-alternancia.ativo {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #fff;
+}
+
+/* Badges de Formas */
+.badges-formas {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: flex;
+    gap: 5px;
+}
+
+.cartao-pokemon {
+    position: relative; /* necessário para posicionar a badge */
+}
+
+.badge-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.5));
+    cursor: help;
+    transition: transform 0.2s;
+}
+
+.badge-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Estilos de Atributos e Habilidades */
+.modal-secao {
+    width: 100%;
+    padding: 0 25px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.modal-secao h3 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    width: 100%;
+}
+
+.modo-escuro .modal-secao h3 {
+    border-bottom: 1px solid #555;
+}
+
+.stat-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.stat-nome {
+    width: 65px;
+    font-weight: 500;
+}
+
+.stat-valor {
+    width: 25px;
+    text-align: right;
+}
+
+.stat-barra-bg {
+    flex-grow: 1;
+    height: 8px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.modo-escuro .stat-barra-bg {
+    background-color: #444;
+}
+
+.stat-barra-fill {
+    height: 100%;
+    background-color: #41A4F5;
+    border-radius: 4px;
+    transition: width 0.6s ease-in-out;
+}
+
+#container-habilidades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag-habilidade {
+    background-color: #f0f0f0;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: capitalize;
+    border: 1px solid #ccc;
+}
+
+.modo-escuro .tag-habilidade {
+    background-color: #333;
+    color: #eee;
+    border-color: #555;
+}
+
+/* Novo estilo para as habilidades coloridas pelo tipo */
+.tipo-golpe {
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: inset 0px -2px 5px rgba(0,0,0,0.2), 0px 2px 4px rgba(0,0,0,0.2);
+    min-width: 80px;
+    text-align: center;
+}
+
+.modo-escuro .tipo-golpe {
+    border: 2px solid rgba(0,0,0,0.5);
+    box-shadow: inset 0px -2px 5px rgba(0,0,0,0.4), 0px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Layout expandido para PC */
+@media (min-width: 768px) {
+    .modal-conteudo {
+        width: 700px;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas: 
+            "cabecalho cabecalho"
+            "imagem atributos"
+            "controles habilidades";
+        gap: 10px 20px;
+        padding: 25px;
+    }
+
+    .modal-cabecalho { grid-area: cabecalho; margin-bottom: 0; }
+    .modal-imagem-container { grid-area: imagem; height: auto; min-height: 180px; }
+    .modal-controles { grid-area: controles; justify-content: flex-start; }
+    #modal-atributos { grid-area: atributos; padding: 0; margin-bottom: 0; }
+    #modal-habilidades { grid-area: habilidades; padding: 0; margin-bottom: 0; }
+
+    .modal-secao {
+        margin-bottom: 10px;
+    }
+}
